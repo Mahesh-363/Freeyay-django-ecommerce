@@ -1,0 +1,35 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<h1>Your Cart</h1>
+
+{% if cart_items %}
+{% for item in cart_items %}
+<div class="cart-item">
+  <strong>{{ item.product.name }}</strong><br>
+    <b>{{ item.product.name }}</b><br>
+
+    Qty:
+    <a href="{% url 'update_quantity' item.product.id 'decrease' %}">−</a>
+    {{ item.quantity }}
+    <a href="{% url 'update_quantity' item.product.id 'increase' %}">+</a>
+
+    <br>Subtotal: ₹{{ item.subtotal }}
+</div>
+{% endfor %}
+
+<hr>
+<h3>Total: ₹{{ total }}</h3>
+
+<a class="btn" href="{% url 'checkout' %}">Proceed to Checkout</a>
+
+{% else %}
+<p>Your cart is empty</p>
+{% endif %}
+
+{% endblock %}
+
+{% if not cart_items %}
+  <p>Your cart is empty 🛒</p>
+  <a class="btn" href="{% url 'products' %}">Browse Products</a>
+{% endif %}

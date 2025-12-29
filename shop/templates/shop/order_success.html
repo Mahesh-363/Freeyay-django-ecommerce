@@ -1,0 +1,11 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<h2>Order Placed Successfully 🎉</h2>
+
+<p>Your payment was successful.</p>
+<p>Thank you for shopping with Freeyay.</p>
+
+<a href="{% url 'products' %}">Continue Shopping</a> |
+<a href="{% url 'orders' %}">View Orders</a>
+{% endblock %}
